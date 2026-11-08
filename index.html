@@ -1,354 +1,534 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elminster - 个人主页</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06070a">
+<title>Alan Elminster · 银火秘典</title>
+<meta name="description" content="Alan Elminster——被遗忘国度的法师，密斯特拉的选民，阴影谷的守护者。探索知识、守护平衡、传播智慧。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-    <!-- 导航栏 -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="index.html" class="logo-link">
-                    <span class="logo-text">伊尔明斯特</span>
-                </a>
-            </div>
-            <ul class="nav-menu">
-                <li class="nav-item"><a href="#home" class="nav-link">首页</a></li>
-                    <!-- <li class="nav-item"><a href="#about" class="nav-link">关于我</a></li>
-                    <li class="nav-item"><a href="#skills" class="nav-link">技能</a></li>
-                    <li class="nav-item"><a href="#projects" class="nav-link">能力</a></li> -->
-                <li class="nav-item"><a href="spells.html" class="nav-link">法术宝典</a></li>
-                <li class="nav-item"><a href="deeds.html" class="nav-link">传奇事迹</a></li>
-                <li class="nav-item"><a href="artifacts.html" class="nav-link">魔法物品</a></li>
-                    <li class="nav-item"><a href="#contact" class="nav-link">联系我</a></li>
-            </ul>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-        </div>
+<div class="intro" aria-hidden="true">
+  <span class="intro__mark">AE</span>
+  <span class="intro__line"></span>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#hero" aria-label="Alan Elminster 首页">
+      <span class="brand__sigil" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-opacity=".45"/>
+          <circle cx="16" cy="16" r="9" stroke="currentColor" stroke-opacity=".75" stroke-dasharray="2 3"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          <path d="M16 2v4M16 26v4M2 16h4M26 16h4" stroke="currentColor" stroke-opacity=".6"/>
+        </svg>
+      </span>
+      <span class="brand__name">Alan Elminster</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="主导航">
+      <a class="nav__link" href="#about" data-nav="about">关于</a>
+      <a class="nav__link" href="#skills" data-nav="skills">技能</a>
+      <a class="nav__link" href="spells.html">法术宝典</a>
+      <a class="nav__link" href="deeds.html">传奇事迹</a>
+      <a class="nav__link" href="artifacts.html">魔法物品</a>
+      <a class="nav__link" href="#contact" data-nav="contact">联系</a>
     </nav>
+    <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="打开菜单">
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
 
-    <!-- 主页部分 -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1 class="hero-title">
-                        <span class="gradient-text">你好，我是 Elminster Aumar </span>
+<nav class="rail" aria-label="章节导航">
+  <a href="#about" data-rail="about"><span class="rail__label">关于</span><span class="rail__dot"></span></a>
+  <a href="#skills" data-rail="skills"><span class="rail__label">技能</span><span class="rail__dot"></span></a>
+  <a href="#projects" data-rail="projects"><span class="rail__label">能力</span><span class="rail__dot"></span></a>
+  <a href="#contact" data-rail="contact"><span class="rail__label">联系</span><span class="rail__dot"></span></a>
+</nav>
 
-                    </h1>
-                    <p class="hero-subtitle">传奇大法师 | 密斯特拉的选民 | 完美主义者</p>
-                    <div class="hero-description">
-                        <p>Archlich, I mock everyone. Myself, most of all. </p>
-                        <p>It's how I guard my heart against the flailing lashings of life.</p>
-                    </div>
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary">查看项目</a>
-                        <a href="#contact" class="btn btn-secondary">联系我</a>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <div class="avatar-container">
-                        <img src="img/elminster.png" alt="个人头像" class="avatar">
-                        <div class="avatar-glow"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="scroll-indicator">
-                <div class="scroll-arrow"></div>
-            </div>
+<main id="main">
+
+<section class="hero" id="hero">
+  <div class="hero__aurora" aria-hidden="true"><span></span><span></span></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>被遗忘国度 · 阴影谷</p>
+      <h1 class="hero__title">
+        <span class="line" data-decode>Alan</span>
+        <span class="line line--accent" data-decode>Elminster</span>
+      </h1>
+      <p class="hero__role">传奇大法师<i aria-hidden="true"></i>密斯特拉的选民</p>
+      <p class="hero__desc">伊尔明斯特·奥玛尔，被遗忘国度最伟大的法师之一。曾将失控的魔法力量封锁于己身，拯救世界；如今仍在阴影谷守护平衡，传播智慧。</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#about" data-magnet>探索秘典<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--ghost" href="spells.html" data-magnet>法术宝典</a>
+      </div>
+      <dl class="hero__stats">
+        <div class="hero__stat">
+          <dt>年岁</dt>
+          <dd><span data-count="500" data-suffix="+">500+</span></dd>
         </div>
-    </section>
-
-    <!-- 关于我部分 -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">关于我</h2>
-                <p class="section-subtitle">了解我的背景和经历</p>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>个人简介</h3>
-                    <p>伊尔明斯特，一位年迈的法师，蜜斯特拉选民中的佼佼者，现居阴影谷，是被遗忘国度中黑暗势力的眼中钉。他曾将失控的魔法力量封锁于己身，拯救世界，其生存更多依赖智慧和游侠Sharantyr的帮助。伊尔明斯特培养了众多魔法学徒，成为顶尖魔法师。他曾挫败变节的密斯特拉选民，组建竖琴手同盟，抚养七姐妹中的数位。除了魔法，他还是一名战士、盗贼和舞蹈家。伊尔明斯特追求完美，乐于助人，正义感强，对残暴之人毫不留情。</p>
-                    
-                    <h3>职业经历</h3>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-date">241DR - 至今</div>
-                            <div class="timeline-content">
-                                <h4>传奇大法师</h4>
-                                <p>阴影谷的传奇法师，负责保护阴影谷的安全，维护世界的和平。培养和训练了许多魔法学徒。</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-date">241DR - 至今</div>
-                            <div class="timeline-content">
-                                <h4>密斯特拉的选民</h4>
-                                <p>最强大的选民。曾经将魔法女神密斯特拉那些失控的强大力量封锁在自己体内，从而使拖瑞尔世界幸免于难。</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-stats">
-                    <div class="stat-item">
-                        <div class="stat-number">500+</div>
-                        <div class="stat-label">年经验</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">50+</div>
-                        <div class="stat-label">完成冒险</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">100+</div>
-                        <div class="stat-label">法术贡献</div>
-                    </div>
-                </div>
-            </div>
+        <div class="hero__stat">
+          <dt>已知法术</dt>
+          <dd><span data-count="150" data-suffix="+">150+</span></dd>
         </div>
-    </section>
-
-    <!-- 技能部分 -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">技能专长</h2>
-                <p class="section-subtitle">部分技能专长掌握情况</p>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3><i class="fas fa-code"></i> 技能</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-name">炼金术</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="97%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">知识（神秘）</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="97%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">占卜</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="97%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">辨识法术</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="100%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3><i class="fas fa-server"></i> 法术</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-name">解离术</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="95%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">通晓传奇</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="90%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">传送术</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="95%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">心灵壁障</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="92%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3><i class="fas fa-tools"></i> 专长</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-name">法术升阶</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="95%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">法术倍效</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="90%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">法术穿透</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="90%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">制造奇物</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="85%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="hero__stat">
+          <dt>拯救世界</dt>
+          <dd><span data-count="3" data-suffix="次">3次</span></dd>
         </div>
-    </section>
+      </dl>
+    </div>
+    <div class="hero__visual">
+      <div class="sigil" id="sigil">
+        <svg viewBox="0 0 520 520" role="img" aria-label="银火符文法阵">
+          <defs>
+            <radialGradient id="sigil-orb">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".98"/>
+              <stop offset=".26" stop-color="#eaf6ff" stop-opacity=".92"/>
+              <stop offset=".55" stop-color="#7cc0f2" stop-opacity=".34"/>
+              <stop offset="1" stop-color="#5aa7e8" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="sigil-spark">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+              <stop offset=".42" stop-color="#cfeaff" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#8fd0ff" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="sigil-edge" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e3b269" stop-opacity=".5"/>
+              <stop offset=".35" stop-color="#a8dcff" stop-opacity=".28"/>
+              <stop offset=".7" stop-color="#dff0ff" stop-opacity=".38"/>
+              <stop offset="1" stop-color="#e3b269" stop-opacity=".45"/>
+            </linearGradient>
+            <path id="sigil-tick" d="M260 8v11"/>
+            <path id="sigil-tick-lg" d="M260 6v16"/>
+            <path id="sigil-rune-a" d="M260 40l5 8-5 8-5-8z"/>
+            <path id="sigil-rune-b" d="M260 40v16M254 48h12"/>
+            <path id="sigil-rune-c" d="M260 40l6 16M260 40l-6 16M254 48h12"/>
+          </defs>
 
-    <!-- 项目部分 -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">特殊能力</h2>
-                <p class="section-subtitle">部分强大能力展示</p>
-            </div>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <!-- <div class="project-image">
-                        <img src="https://via.placeholder.com/400x250/667eea/ffffff?text=项目1" alt="项目1">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            </div>
-                        </div>
-                    </div> -->
-                    <div class="project-content">
-                        <h3>选民免疫力</h3>
-                        <p>伊尔明斯特对魔法飞弹（magic missile）、侦测思想（detect thoughts）、火球术（fireball）、艾伐黑触手（Evard’s black tentacles）、弱智术（feeblemind）、死亡一指（finger of death）、阳炎爆（sunburst）和永恒静滞（temporal stasis）以及可造成相同效果的攻击完全免疫。</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">法术免疫</span>
-                            <span class="tech-tag">法术抵抗</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <!-- <div class="project-image">
-                        <img src="https://via.placeholder.com/400x250/764ba2/ffffff?text=项目2" alt="项目2">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            </div>
-                        </div>
-                    </div> -->
-                    <div class="project-content">
-                        <h3>元素掌控</h3>
-                        <p>伊尔明斯特可以将任何他知道的带有强酸，寒冷，火，电击或音波的描述符的法术的伤害形式转化为另一种。比如火球术可以被准备为造成音波伤害而不是火焰伤害。</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">塑能学派</span>
-                            <span class="tech-tag">法术增强</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <!-- <div class="project-image">
-                        <img src="https://via.placeholder.com/400x250/f093fb/ffffff?text=项目3" alt="项目3">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            </div>
-                        </div>
-                    </div> -->
-                    <div class="project-content">
-                        <h3>反制法术掌控</h3>
-                        <p>伊尔明斯特成功反制了一个法术时，他可以立刻把这个法术反转给攻击他的施法者。如果法术无法被法术反转，那么这个法术只是被反制。</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">法术反制</span>
-                            <span class="tech-tag">法术抵抗</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          <g class="ring ring--ticks">
+            <circle cx="260" cy="260" r="252" fill="none" stroke="rgba(168,220,255,.2)" stroke-width="1" stroke-dasharray="1 10" stroke-linecap="round"/>
+          </g>
+
+          <g class="ring ring--rev">
+            <circle cx="260" cy="260" r="243" fill="none" stroke="rgba(168,220,255,.12)" stroke-width="1"/>
+            <g stroke="rgba(168,220,255,.3)" stroke-width="1.2" stroke-linecap="round">
+              <use href="#sigil-tick" transform="rotate(15 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(30 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(45 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(60 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(75 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(105 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(120 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(135 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(150 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(165 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(195 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(210 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(225 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(240 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(255 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(285 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(300 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(315 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(330 260 260)"/>
+              <use href="#sigil-tick" transform="rotate(345 260 260)"/>
+            </g>
+            <g stroke="rgba(227,178,105,.55)" stroke-width="1.4" stroke-linecap="round">
+              <use href="#sigil-tick-lg"/>
+              <use href="#sigil-tick-lg" transform="rotate(90 260 260)"/>
+              <use href="#sigil-tick-lg" transform="rotate(180 260 260)"/>
+              <use href="#sigil-tick-lg" transform="rotate(270 260 260)"/>
+            </g>
+            <g fill="#e3b269" fill-opacity=".65">
+              <circle cx="81.8" cy="81.8" r="2.2"/>
+              <circle cx="438.2" cy="81.8" r="2.2"/>
+              <circle cx="81.8" cy="438.2" r="2.2"/>
+              <circle cx="438.2" cy="438.2" r="2.2"/>
+            </g>
+          </g>
+
+          <g class="ring ring--slow">
+            <circle cx="260" cy="260" r="220" fill="none" stroke="rgba(168,220,255,.1)" stroke-width="1"/>
+            <g fill="none" stroke="rgba(168,220,255,.5)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+              <use href="#sigil-rune-a"/>
+              <use href="#sigil-rune-b" transform="rotate(30 260 260)"/>
+              <use href="#sigil-rune-c" transform="rotate(60 260 260)"/>
+              <use href="#sigil-rune-a" transform="rotate(90 260 260)"/>
+              <use href="#sigil-rune-b" transform="rotate(120 260 260)"/>
+              <use href="#sigil-rune-c" transform="rotate(150 260 260)"/>
+              <use href="#sigil-rune-a" transform="rotate(180 260 260)"/>
+              <use href="#sigil-rune-b" transform="rotate(210 260 260)"/>
+              <use href="#sigil-rune-c" transform="rotate(240 260 260)"/>
+              <use href="#sigil-rune-a" transform="rotate(270 260 260)"/>
+              <use href="#sigil-rune-b" transform="rotate(300 260 260)"/>
+              <use href="#sigil-rune-c" transform="rotate(330 260 260)"/>
+            </g>
+          </g>
+
+          <g class="ring ring--rev">
+            <circle cx="260" cy="260" r="172" fill="none" stroke="rgba(168,220,255,.14)" stroke-width="1"/>
+            <g fill="none" stroke="url(#sigil-edge)" stroke-width="1.15" stroke-linejoin="round">
+              <polygon points="260,80 415.9,350 104.1,350"/>
+              <polygon points="260,440 415.9,170 104.1,170"/>
+            </g>
+            <g fill="rgba(168,220,255,.85)">
+              <circle cx="260" cy="90" r="2.6"/>
+              <circle cx="409" cy="345" r="2"/>
+              <circle cx="111" cy="345" r="2"/>
+              <circle cx="260" cy="430" r="2"/>
+              <circle cx="409" cy="175" r="2"/>
+              <circle cx="111" cy="175" r="2"/>
+            </g>
+          </g>
+
+          <g class="ring ring--fast">
+            <circle cx="260" cy="260" r="132" fill="none" stroke="rgba(168,220,255,.28)" stroke-width="1" stroke-dasharray="1.5 18" stroke-linecap="round"/>
+            <circle cx="260" cy="260" r="132" fill="none" stroke="rgba(227,178,105,.4)" stroke-width="1.2" stroke-dasharray="40 205" stroke-linecap="round"/>
+          </g>
+
+          <circle cx="260" cy="260" r="112" fill="url(#sigil-spark)" opacity=".32"/>
+          <circle class="sigil__orb" cx="260" cy="260" r="70" fill="url(#sigil-orb)"/>
+          <circle cx="260" cy="260" r="88" fill="none" stroke="rgba(168,220,255,.2)" stroke-width="1"/>
+          <g fill="rgba(255,255,255,.7)">
+            <circle cx="260" cy="172" r="1.6"/>
+            <circle cx="348" cy="260" r="1.6"/>
+            <circle cx="260" cy="348" r="1.6"/>
+            <circle cx="172" cy="260" r="1.6"/>
+          </g>
+          <path class="sigil__spark" d="M260 158C264 236 267 250 336 260C267 270 264 284 260 362C256 284 253 270 184 260C253 250 256 236 260 158Z" fill="url(#sigil-spark)"/>
+          <g transform="translate(260 260) rotate(45) scale(.62) translate(-260 -260)">
+            <path d="M260 158C264 236 267 250 336 260C267 270 264 284 260 362C256 284 253 270 184 260C253 250 256 236 260 158Z" fill="#e3b269" opacity=".38"/>
+          </g>
+          <circle cx="260" cy="260" r="26" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="1"/>
+          <circle cx="260" cy="260" r="10" fill="none" stroke="rgba(168,220,255,.6)" stroke-width="1"/>
+          <circle cx="260" cy="260" r="5" fill="#ffffff"/>
+          <circle cx="260" cy="260" r="14" fill="url(#sigil-spark)" opacity=".8"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true"><span>向下滚动</span><i></i></div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span class="marquee__item">SILVER FIRE</span><span class="marquee__sep">◇</span>
+    <span class="marquee__item">被遗忘国度</span><span class="marquee__sep">◇</span>
+    <span class="marquee__item">阴影谷</span><span class="marquee__sep">◇</span>
+    <span class="marquee__item">密斯特拉选民</span><span class="marquee__sep">◇</span>
+    <span class="marquee__item">守护平衡</span><span class="marquee__sep">◇</span>
+    <span class="marquee__item">传播智慧</span><span class="marquee__sep">◇</span>
+    <span class="marquee__item">法术百科</span><span class="marquee__sep">◇</span>
+    <span class="marquee__item">SILVER FIRE</span><span class="marquee__sep">◇</span>
+    <span class="marquee__item">被遗忘国度</span><span class="marquee__sep">◇</span>
+    <span class="marquee__item">阴影谷</span><span class="marquee__sep">◇</span>
+    <span class="marquee__item">密斯特拉选民</span><span class="marquee__sep">◇</span>
+    <span class="marquee__item">守护平衡</span><span class="marquee__sep">◇</span>
+    <span class="marquee__item">传播智慧</span><span class="marquee__sep">◇</span>
+    <span class="marquee__item">法术百科</span><span class="marquee__sep">◇</span>
+  </div>
+</div>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__num">01</span>关于</p>
+      <h2 class="section__title" data-split>伊尔明斯特</h2>
+      <p class="section__lede">一位年迈的法师，蜜斯特拉选民中的佼佼者</p>
+    </header>
+    <div class="about">
+      <div class="about__main" data-reveal>
+        <h3 class="about__heading" data-split>我的故事</h3>
+        <p>伊尔明斯特现居阴影谷，是被遗忘国度中黑暗势力的眼中钉。他曾将失控的魔法力量封锁于己身，拯救世界；其生存更多依赖智慧和游侠夏兰蒂尔的帮助。</p>
+        <p>他培养了众多魔法学徒，成为顶尖魔法师；曾挫败变节的密斯特拉选民，组建竖琴手同盟，抚养七姐妹中的数位。除了魔法，他还是一名战士、盗贼和舞蹈家。</p>
+        <p>伊尔明斯特追求完美，乐于助人，正义感强，对残暴之人毫不留情。</p>
+        <dl class="about__stats">
+          <div class="about__stat">
+            <dt>年岁</dt>
+            <dd><span data-count="500" data-suffix="+">500+</span></dd>
+          </div>
+          <div class="about__stat">
+            <dt>法术贡献</dt>
+            <dd><span data-count="100" data-suffix="+">100+</span></dd>
+          </div>
+          <div class="about__stat">
+            <dt>拯救世界</dt>
+            <dd><span data-count="3" data-suffix="次">3次</span></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="about__side" data-reveal>
+        <p class="about__label">旅途纪要</p>
+        <ol class="timeline">
+          <li class="timeline__item">
+            <span class="timeline__date">212 DR</span>
+            <h4>诞生与早年</h4>
+            <p>出生于被遗忘国度的小村庄，展现出对魔法的天然亲和力</p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__date">241 DR</span>
+            <h4>遇见魔法女神</h4>
+            <p>意外接触密斯特拉的本质，成为女神的选民</p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__date">342 DR</span>
+            <h4>阴影之战</h4>
+            <p>领导对抗阴影邪神的战役，被尊称为「阴影征服者」</p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__date">1370 DR 至今</span>
+            <h4>现代守护者</h4>
+            <p>指导新一代英雄，继续守护被遗忘国度的平衡</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--band" id="skills">
+  <div class="wrap">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__num">02</span>技能</p>
+      <h2 class="section__title" data-split>专长与造诣</h2>
+      <p class="section__lede">数百年学习与实践积累的魔法造诣</p>
+    </header>
+    <div class="skills" data-reveal-group>
+      <div class="skill-group">
+        <div class="skill-group__head">
+          <span class="skill-group__idx" aria-hidden="true">I</span>
+          <h3>技能</h3>
         </div>
-    </section>
-
-    <!-- 联系部分 -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">联系我</h2>
-                <p class="section-subtitle">加入密斯特拉的怀抱</p>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>联系方式</h3>
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <span>elminster@email.com</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <span>+00 138 0000 0000</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>被遗忘的国度 阴影谷</span>
-                    </div>
-                    <div class="social-links">
-                        <a href="https://github.com/" class="social-link"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/" class="social-link"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://twitter.com/" class="social-link"><i class="fab fa-twitter"></i></a>
-                        <a href="https://weixin.qq.com/" class="social-link"><i class="fab fa-weixin"></i></a>
-                    </div>
-                </div>
-                <div class="contact-form">
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <input type="text" id="name" name="name" placeholder="您的称呼" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" id="email" name="email" placeholder="您的组织" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" id="subject" name="subject" placeholder="主题" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea id="message" name="message" placeholder="请输入您的消息" rows="5" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">发送消息</button>
-                    </form>
-                </div>
-            </div>
+        <div class="skill">
+          <div class="skill__top"><span>炼金术</span><span class="skill__pct">97%</span></div>
+          <div class="skill__track"><span class="skill__fill" style="--p:97%"></span></div>
         </div>
-    </section>
-
-    <!-- 页脚 -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2025 Elminster. 保留所有权利。</p>
-                <p>由 AI <i class="fas fa-heart"></i> Trae 构建</p>
-            </div>
+        <div class="skill">
+          <div class="skill__top"><span>知识（神秘）</span><span class="skill__pct">97%</span></div>
+          <div class="skill__track"><span class="skill__fill" style="--p:97%"></span></div>
         </div>
-    </footer>
+        <div class="skill">
+          <div class="skill__top"><span>占卜</span><span class="skill__pct">97%</span></div>
+          <div class="skill__track"><span class="skill__fill" style="--p:97%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="skill__top"><span>辨识法术</span><span class="skill__pct">100%</span></div>
+          <div class="skill__track"><span class="skill__fill" style="--p:100%"></span></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group__head">
+          <span class="skill-group__idx" aria-hidden="true">II</span>
+          <h3>法术</h3>
+        </div>
+        <div class="skill">
+          <div class="skill__top"><span>解离术</span><span class="skill__pct">95%</span></div>
+          <div class="skill__track"><span class="skill__fill" style="--p:95%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="skill__top"><span>通晓传奇</span><span class="skill__pct">90%</span></div>
+          <div class="skill__track"><span class="skill__fill" style="--p:90%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="skill__top"><span>传送术</span><span class="skill__pct">95%</span></div>
+          <div class="skill__track"><span class="skill__fill" style="--p:95%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="skill__top"><span>心灵壁障</span><span class="skill__pct">92%</span></div>
+          <div class="skill__track"><span class="skill__fill" style="--p:92%"></span></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group__head">
+          <span class="skill-group__idx" aria-hidden="true">III</span>
+          <h3>专长</h3>
+        </div>
+        <div class="skill">
+          <div class="skill__top"><span>法术升阶</span><span class="skill__pct">95%</span></div>
+          <div class="skill__track"><span class="skill__fill" style="--p:95%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="skill__top"><span>法术倍效</span><span class="skill__pct">90%</span></div>
+          <div class="skill__track"><span class="skill__fill" style="--p:90%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="skill__top"><span>法术穿透</span><span class="skill__pct">90%</span></div>
+          <div class="skill__track"><span class="skill__fill" style="--p:90%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="skill__top"><span>制造奇物</span><span class="skill__pct">85%</span></div>
+          <div class="skill__track"><span class="skill__fill" style="--p:85%"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <script src="script.js"></script>
+<section class="section" id="projects">
+  <div class="wrap">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__num">03</span>能力</p>
+      <h2 class="section__title" data-split>特殊能力</h2>
+      <p class="section__lede">选民血脉赋予的强大力量</p>
+    </header>
+    <div class="projects" data-reveal-group>
+      <article class="project">
+        <span class="project__index" aria-hidden="true">01</span>
+        <div class="project__body">
+          <h3 class="project__title">选民免疫力</h3>
+          <p class="project__desc">对魔法飞弹、侦测思想、火球术、艾伐黑触手、弱智术、死亡一指、阳炎爆、永恒静滞，以及可造成相同效果的攻击完全免疫。</p>
+          <ul class="project__tags">
+            <li>法术免疫</li>
+            <li>法术抵抗</li>
+          </ul>
+        </div>
+        <div class="project__visual" data-spotlight aria-hidden="true">
+          <svg class="project__sigil" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M60 8 104 34v52L60 112 16 86V34Z" stroke-opacity=".55"/>
+            <path d="M60 26 86 42v36L60 94 34 78V42Z" stroke-opacity=".35"/>
+            <path d="M60 34v52M40 45l40 30M80 45 40 75" stroke-opacity=".5"/>
+            <circle cx="60" cy="60" r="4"/>
+            <circle cx="60" cy="60" r="18" stroke-dasharray="2 5" stroke-opacity=".6"/>
+          </svg>
+          <span class="project__arrow">↗</span>
+        </div>
+      </article>
+      <article class="project">
+        <span class="project__index" aria-hidden="true">02</span>
+        <div class="project__body">
+          <h3 class="project__title">元素掌控</h3>
+          <p class="project__desc">可以将任何已知的、带有强酸、寒冷、火焰、电击或音波描述符的法术，其伤害形式转化为另一种。例如火球术可被准备为造成音波伤害。</p>
+          <ul class="project__tags">
+            <li>塑能学派</li>
+            <li>法术增强</li>
+          </ul>
+        </div>
+        <div class="project__visual" data-spotlight aria-hidden="true">
+          <svg class="project__sigil" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="60" cy="60" r="46" stroke-opacity=".5"/>
+            <circle cx="60" cy="60" r="34" stroke-opacity=".35" stroke-dasharray="3 6"/>
+            <circle cx="60" cy="60" r="20" stroke-opacity=".7"/>
+            <circle cx="60" cy="14" r="3"/>
+            <circle cx="60" cy="106" r="2"/>
+            <circle cx="28" cy="92" r="2"/>
+            <path d="M60 40 78 88H42Z" stroke-opacity=".55"/>
+            <circle cx="60" cy="60" r="2" fill="currentColor"/>
+          </svg>
+          <span class="project__arrow">↗</span>
+        </div>
+      </article>
+      <article class="project">
+        <span class="project__index" aria-hidden="true">03</span>
+        <div class="project__body">
+          <h3 class="project__title">反制法术掌控</h3>
+          <p class="project__desc">成功反制一个法术时，可以立刻把这个法术反转给攻击他的施法者。如果法术无法被反转，那么这个法术只是被反制。</p>
+          <ul class="project__tags">
+            <li>法术反制</li>
+            <li>法术抵抗</li>
+          </ul>
+        </div>
+        <div class="project__visual" data-spotlight aria-hidden="true">
+          <svg class="project__sigil" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M60 30c-10-8-26-9-38-4v58c12-5 28-4 38 4 10-8 26-9 38-4V26c-12-5-28-4-38 4Z" stroke-opacity=".6"/>
+            <path d="M60 30v58" stroke-opacity=".5"/>
+            <path d="M34 42h14M34 54h16M34 66h12M72 42h14M72 54h14M72 66h12" stroke-opacity=".45"/>
+            <path d="M94 18 97 26l8 3-8 3-3 8-3-8-8-3 8-3Z" stroke-opacity=".8"/>
+          </svg>
+          <span class="project__arrow">↗</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--band" id="contact">
+  <div class="wrap">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__num">04</span>联系</p>
+      <h2 class="section__title" data-split>保持联系</h2>
+      <p class="section__lede">需要魔法帮助或知识交流？随时联系我</p>
+    </header>
+    <div class="contact">
+      <div class="contact__side" data-reveal>
+        <h3 class="contact__heading">联系方式</h3>
+        <ul class="contact__list">
+          <li class="contact__row">
+            <span class="contact__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span class="contact__meta"><span class="contact__label">Email</span><span class="contact__value">elminster@email.com</span></span>
+          </li>
+          <li class="contact__row">
+            <span class="contact__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+            <span class="contact__meta"><span class="contact__label">Location</span><span class="contact__value">被遗忘国度 · 阴影谷</span></span>
+          </li>
+          <li class="contact__row">
+            <span class="contact__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span class="contact__meta"><span class="contact__label">Availability</span><span class="contact__value">随时可以用魔法联系</span></span>
+          </li>
+        </ul>
+        <ul class="socials" aria-label="社交链接">
+          <li><a class="social" href="https://github.com/" aria-label="GitHub"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.33 1.08 2.9.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a></li>
+          <li><a class="social" href="https://www.linkedin.com/" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3Zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.6c0-1.34-.03-3.07-1.9-3.07-1.9 0-2.2 1.46-2.2 2.97V21h-4Z"/></svg></a></li>
+          <li><a class="social" href="https://twitter.com/" aria-label="Twitter"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-6.6 7.5L21.8 21h-5.7l-4.5-5.9L6.4 21H3.3l7-8L2.6 3h5.8l4.1 5.4Zm-1 16h1.6L7.2 4.6H5.5Z"/></svg></a></li>
+          <li><a class="social" href="https://weixin.qq.com/" aria-label="微信"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.7 9.7 0 0 1-3.2-.5L4 21l1.2-3.6A8.2 8.2 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/><path d="M8.5 10.5h.01M13 10.5h.01" stroke-linecap="round"/></svg></a></li>
+        </ul>
+      </div>
+      <form class="form" id="contactForm" novalidate data-reveal>
+        <div class="field" data-field="name">
+          <label for="name">姓名<span class="req" aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" placeholder="你的姓名" autocomplete="name" aria-describedby="error-name" required>
+          <p class="field__error" id="error-name" hidden></p>
+        </div>
+        <div class="field" data-field="email">
+          <label for="email">邮箱<span class="req" aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" placeholder="your@email.com" autocomplete="email" aria-describedby="error-email" required>
+          <p class="field__error" id="error-email" hidden></p>
+        </div>
+        <div class="field" data-field="subject">
+          <label for="subject">主题<span class="req" aria-hidden="true">*</span></label>
+          <input id="subject" name="subject" type="text" placeholder="想说点什么？" aria-describedby="error-subject" required>
+          <p class="field__error" id="error-subject" hidden></p>
+        </div>
+        <div class="field" data-field="message">
+          <label for="message">消息<span class="req" aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" placeholder="你的消息…" aria-describedby="error-message" required></textarea>
+          <p class="field__error" id="error-message" hidden></p>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block" id="submitBtn">发送消息<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg></button>
+        <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__word" aria-hidden="true"><span>ALAN</span><span>ELMINSTER</span></div>
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <span class="footer__mark" aria-hidden="true">AE</span>
+      <span>Alan Elminster</span>
+    </div>
+    <p class="footer__copy">© 2025 Alan Elminster. 保留所有权利。</p>
+    <p class="footer__note">以银火铸就</p>
+    <a class="footer__top" href="#hero">回到顶部 <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
 </body>
 </html>

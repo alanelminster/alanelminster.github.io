@@ -1,165 +1,81 @@
-# 个人主页
+# Alan Elminster · 银火秘典
 
-**以下纯由Trae生成**
+被遗忘国度法师伊尔明斯特的个人主页，一套黑曜石底色 + 银蓝冷光 + 烬金点缀的暗色视觉方案，专为 GitHub Pages 设计。全部动效由原生 CSS / Canvas / SVG 生成，不依赖任何图片素材或前端框架。
 
-这是一个现代化、响应式的个人主页模板，专为GitHub Pages设计。包含丰富的动画效果、交互功能和美观的UI设计。
+## ✨ 特色
 
-## 🌟 特性
+- **银火秘典视觉**：Cinzel + Noto Serif SC 标题，等宽小标签，噪点、极光与星尘叠加
+- **符文法阵**：多层转环、符文刻度与呼吸光核组成的主视觉，可随指针轻微倾斜
+- **完整动效**：开场幕布、文字解码、逐字入场、流光跑马灯、流星与鼠标火花、3D 卡片倾斜
+- **滚动叙事**：进度条、章节指示器、时间线随滚动点亮、技能百分比计数
+- **响应式**：桌面 / 平板 / 手机三档布局，移动端全屏菜单
+- **可访问性**：语义化结构、键盘焦点、skip link，并完整支持 `prefers-reduced-motion`
+- **多页面结构**：主页 + 法术宝典 / 传奇事迹 / 魔法物品
 
-- **现代化设计**: 采用渐变色彩、卡片式布局和流畅动画
-- **响应式布局**: 完美适配桌面、平板和手机设备
-- **丰富功能**: 包含导航、关于、技能、项目和联系等多个模块
-- **交互体验**: 平滑滚动、技能条动画、粒子效果等
-- **性能优化**: 使用CSS动画和Intersection Observer优化性能
-- **SEO友好**: 语义化HTML结构和合理的meta标签
-- **多页面结构**: 主页 + 二级页面（法术宝典、传奇事迹、魔法物品）
+## 🚀 部署到 GitHub Pages
 
-## 🚀 快速开始
+1. 将仓库推送到 GitHub
+2. 在仓库 Settings → Pages 中选择主分支作为发布源
+3. 访问 `https://alanelminster.github.io`
 
-1. **Fork或克隆这个仓库**
-   ```bash
-   git clone https://github.com/your-username/your-username.github.io.git
-   ```
+## 🗂 页面结构
 
-2. **个性化配置**
-   - 修改 `index.html` 中的个人信息
-   - 更新头像图片链接
-   - 调整技能条百分比
-   - 添加你的项目信息
+- **主页** (`index.html`)：Hero、关于、技能、特殊能力、联系
+- **法术宝典** (`spells.html`)：六道传奇法术卡片
+- **传奇事迹** (`deeds.html`)：数据统计、编年时间线、事迹分类
+- **魔法物品** (`artifacts.html`)：收藏统计与六件神器档案
 
-3. **部署到GitHub Pages**
-   - 将代码推送到你的GitHub仓库
-   - 在仓库设置中启用GitHub Pages
-   - 选择主分支作为发布源
-   - 访问 `https://your-username.github.io`
+## 🎨 自定义
 
-### 页面结构
-- **主页** (`index.html`)：个人简介、技能展示、项目展示
-- **法术宝典** (`spells.html`)：伊尔明斯特的原创法术展示
-- **传奇事迹** (`deeds.html`)：伊尔明斯特的传奇故事和成就
-- **魔法物品** (`artifacts.html`)：伊尔明斯特的魔法物品和神器收藏
+### 修改内容
 
-## 🎨 自定义指南
+- 个人信息、技能与能力：编辑 `index.html`
+- 法术、事迹、物品：分别编辑对应 HTML
+- 头像图片 `img/elminster.png` 目前保留在仓库中，可按需用于其他位置
 
-### 修改个人信息
-在 `index.html` 中搜索并替换以下内容：
-- 姓名和标题
-- 个人简介
-- 联系方式
-- 社交媒体链接
+### 调整主题
 
-### 更新技能
-在 `index.html` 的Skills部分修改：
-- 技能名称
-- 熟练度百分比
-- 技能分类
+在 `styles.css` 顶部的 `:root` 中修改设计令牌：
 
-### 添加项目
-在Projects部分添加新的项目卡片：
-- 项目图片
-- 项目名称和描述
-- 使用的技术栈
-- 项目链接
-
-### 调整颜色主题
-在 `styles.css` 的 `:root` 部分修改CSS变量：
 ```css
 :root {
-    --primary-color: #667eea;    /* 主色调 */
-    --secondary-color: #764ba2;  /* 辅助色调 */
-    --accent-color: #f093fb;     /* 强调色调 */
-    /* ... 其他颜色变量 */
+  --ink: #06070a;       /* 底色 */
+  --silver: #eef3fb;    /* 主文字 */
+  --flare: #a8dcff;     /* 银蓝冷光 */
+  --ember: #e3b269;     /* 烬金点缀 */
+  --line: rgba(184, 212, 255, 0.12);
+  --font-display: "Cinzel", "Noto Serif SC", serif;
+  --font-serif: "Noto Serif SC", "Songti SC", serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
 }
 ```
 
-## 📱 响应式设计
-
-本模板采用移动优先的设计理念：
-- **桌面端**: 多列网格布局，丰富的动画效果
-- **平板端**: 自适应布局，保持功能完整性
-- **手机端**: 单列布局，触摸友好的交互
-
-## 🎯 功能模块
-
-### 1. 导航栏
-- 固定顶部导航
-- 平滑滚动到对应区域
-- 移动端汉堡菜单
-- 滚动时样式变化
-
-### 2. 英雄区域
-- 渐变背景
-- 打字机效果
-- 粒子动画背景
-- 动态头像光晕
-
-### 3. 关于我
-- 时间线式工作经历
-- 统计数据展示
-- 悬停动画效果
-
-### 4. 技能展示
-- 分类技能展示
-- 动态技能条
-- 悬停发光效果
-
-### 5. 项目展示
-- 卡片式项目布局
-- 悬停放大效果
-- 技术标签显示
-- 项目链接跳转
-
-### 6. 联系方式
-- 联系信息展示
-- 功能性联系表单
-- 社交媒体链接
-- 表单验证和通知
-
 ## 🔧 技术栈
 
-- **HTML5**: 语义化标签和结构
-- **CSS3**: 现代CSS特性（Grid, Flexbox, 自定义属性）
-- **JavaScript ES6+**: 现代JavaScript语法
-- **Font Awesome**: 图标库
-- **Google Fonts**: 字体服务
+- **HTML5**：语义化标签
+- **CSS3**：Grid / Flexbox / 自定义属性 / 动画
+- **JavaScript (ES5 语法)**：IntersectionObserver、Canvas 星尘、表单校验
+- **Google Fonts**：Cinzel、Noto Serif SC、Noto Sans SC、JetBrains Mono
 
-## 🌐 浏览器兼容性
+## 🌐 浏览器兼容
 
-- Chrome (推荐)
-- Firefox
-- Safari
-- Edge
-- 移动端浏览器
+Chrome（推荐）、Edge、Firefox、Safari 及主流移动端浏览器。
 
 ## 📄 文件结构
 
 ```
 alanelminster.github.io/
-├── index.html          # 主页面
-├── spells.html         # 法术宝典页面
-├── deeds.html          # 传奇事迹页面
-├── artifacts.html      # 魔法物品页面
-├── styles.css          # 样式文件
-├── script.js           # 脚本文件
-├── README.md           # 项目文档
-└── img/                # 图片资源
-    └── elminster.png   # 伊尔明斯特头像
+├── index.html          # 主页
+├── spells.html         # 法术宝典
+├── deeds.html          # 传奇事迹
+├── artifacts.html      # 魔法物品
+├── styles.css          # 全站样式
+├── script.js           # 全站交互与动效
+├── README.md
+└── img/
+    └── elminster.png   # 备用头像素材
 ```
-
-## 🤝 贡献
-
-欢迎提交Issue和Pull Request来改进这个模板！
 
 ## 📄 许可证
 
-MIT License - 详见 [LICENSE](LICENSE) 文件
-
-## 📞 支持
-
-如果你在使用过程中遇到问题，请通过以下方式联系我：
-- 提交GitHub Issue
-- 发送邮件到: alan.elminster@email.com
-
----
-
-⭐ 如果这个项目对你有帮助，请给它一个星标！
+MIT License
